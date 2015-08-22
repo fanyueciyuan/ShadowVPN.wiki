@@ -1,2 +1,1 @@
-Welcome to the ShadowVPN wiki!
-GET From Google webcache
+# GET From Google webcache
