@@ -1,9 +1,9 @@
-1. I started but the shadowvpn process is missing.
+###1. I started but the shadowvpn process is missing.
 Check:
 ```
-    /var/log/shadowvpn.log
+     /var/log/shadowvpn.log
 ```
-2. ```can not open /dev/net/tun: open: No such file or directory```
+###2. ```can not open /dev/net/tun: open: No such file or directory```
 Try:
 ```
     opkg install kmod-tun
@@ -11,17 +11,16 @@ Try:
     mkdir /dev/net
     mknod /dev/net/tun c 10 200
 ```
-3. ```ip: command not found```
+####3. ```ip: command not found```
 Try:
 ```
      opkg install ip
 ```
-4. if scripts don't work, you can try to configure via LuCI.
-5. general diagnose steps:
-    * on client ping server real IP
-    * on client ping server VPN IP 10.7.0.1
-    * on client  traceroute 8.8.8.8  make sure it goes through 10.7.0.1
-    * on client  ping 8.8.8.8 ; on server  sudo tcpdump -i tun0  see if any packet arrives
-    * you can also run  sudo tcpdump host 8.8.8.8  or  sudo tcpdump port 53  etc on the client or server
-    * on server  netstat -nr  and  ifconfig  check if your wan is  eth0  if not, update server_*.sh
-    * on client  netstat -nr  and  ifconfig  check if your lan is  eth0 . if not, update client_*.sh
+###4. if scripts don't work, you can try to configure via LuCI.
+###5. general diagnose steps:
+* on client ping server real IP
+* on client ping server VPN IP 10.7.0.1
+* on client  traceroute 8.8.8.8  make sure it goes through 10.7.0.1
+* on client  ping 8.8.8.8 ; on server  sudo tcpdump -i tun0  see if any packet arrives
+* on server  netstat -nr  and  ifconfig  check if your wan is  eth0  if not, update server_*.sh
+* on client  netstat -nr  and  ifconfig  check if your lan is  eth0 . if not, update client_*.sh
