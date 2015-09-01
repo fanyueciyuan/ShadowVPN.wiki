@@ -1,6 +1,7 @@
 Upgrade to ShadowVPN 0.2.0 on both client and server side.
 
-# Server side
+Server side
+-----------
 
 Edit server.conf and add multiple user tokens.
 
@@ -26,9 +27,10 @@ user_token=7e335d67f1dc2c01,ff593b9e6abeb2a5,e3c7b8db40a96105
 net=10.7.0.1/16
 ```
 
-# Client side
+Client side
+-----------
 
-Edit ```client.conf``` and give each user a different user token. For example:
+Edit `client.conf` and give each user a different user token. For example:
 
 ```
 # Identify a user. Must be HEX of 8 bytes. You can generate on by running:
@@ -42,20 +44,23 @@ user_token=7e335d67f1dc2c01
 net=10.7.0.2/24
 ```
 
-You don't have to set net to the same as the server will assign to you. ShadowVPN server will do NAT on server side.
+You don't have to set `net` to the same as the server will assign to you.
+ShadowVPN server will do NAT on server side.
 
 **Notice: Keep your user token secret to other users.**
 
-#Compatibility
+Compatibility
+-------------
 
-If user_token is not set, ShadowVPN will run in traditional protocol and will be backward compatible.
+If `user_token` is not set, ShadowVPN will run in traditional protocol and will be backward compatible.
 
-If you set user_token on only one side of the client and server, ShadowVPN will not work.
+If you set `user_token` on only one side of the client and server, ShadowVPN will not work.
 
-#Security Model
+Security Model
+--------------
 
-The data is protected by password. It should be kept secret from public. All users share the same password.
+The data is protected by `password`. It should be kept secret from public. All users share the same password.
 
-Each user is authenticated by user_token. Each user's user token should be kept secret from other users.
+Each user is authenticated by `user_token`. Each user's user token should be kept secret from other users.
 
 If you really want to use different passwords for different users, you should start multiple ShadowVPN server instances.
